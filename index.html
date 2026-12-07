@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《鸣潮》声骸对比决策重构 · 可交互高保真原型 v9 | 谢自强 UX Portfolio</title>
+  <title>《鸣潮》声骸对比决策重构 · 可交互高保真原型 v9</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -16,8 +16,6 @@
       <span class="pb-tacet" aria-hidden="true">✦</span>
       <span class="pb-badge">UX PROTOTYPE · v9</span>
       <span class="pb-title">《鸣潮》声骸对比决策重构</span>
-      <span class="pb-sep">|</span>
-      <span class="pb-author">谢自强 · 信息与交互设计</span>
     </div>
 
     <div class="pb-center">
@@ -86,7 +84,7 @@
 
       <button class="pb-action-btn pb-primary" id="btnCaseStudy">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        设计复盘 &amp; AI 全链路
+        设计复盘与迭代
       </button>
 
       <button class="pb-action-btn pb-icon-only" id="btnToggleImmersive" title="沉浸客户端视野（隐藏顶部栏）">
@@ -240,7 +238,7 @@
           <!-- Bottom Action Bar (Exact Kuro Alabaster Pills + Sub Icons) -->
           <div class="compare-footer">
             <div class="footer-left-icons">
-              <span class="uid-tag">特征码: 120510898 · UX REDESIGN V9</span>
+              <span class="uid-tag">UX PROTOTYPE · REDESIGN V9</span>
             </div>
             <div class="footer-actions">
               <button class="footer-mini-circle" id="btnFooterCompareTip" title="对比视图说明">
@@ -287,13 +285,13 @@
     </div>
   </div>
 
-  <!-- Slide-over Drawer: Design Case Study & AI Full-Stack Breakdown -->
+  <!-- Slide-over Drawer: Design Case Study Breakdown -->
   <div class="drawer-backdrop" id="drawerBackdrop" hidden>
     <aside class="case-drawer" id="caseDrawer">
       <div class="drawer-header">
         <div>
-          <span class="drawer-kicker">AI FULL-STACK DESIGN CASE STUDY</span>
-          <h2>《鸣潮》声骸对比决策重构 · 全链路设计复盘</h2>
+          <span class="drawer-kicker">UX REDESIGN CASE STUDY</span>
+          <h2>《鸣潮》声骸对比决策重构 · 设计复盘</h2>
         </div>
         <button class="modal-close" id="btnCloseDrawer">✕</button>
       </div>
@@ -322,24 +320,24 @@
         </section>
 
         <section class="cs-block">
-          <h4>03｜AI 参与环节与我的关键人工修正（v1 → v9 → 可交互代码）</h4>
-          <p>本项目通过 <strong>AI 全链路协同（视觉方案迭代 + 前端交互代码落地）</strong> 完成，我负责问题定义、信息架构、设计规范验收与多轮纠偏：</p>
+          <h4>03｜设计迭代演进过程（v1 → v9 → Web 原型）</h4>
+          <p>方案从实机拆解出发，历经 9 轮视觉规范打磨与客户端级网页落地，每一轮均针对上一版暴露的具体问题定向收敛：</p>
           <div class="iter-timeline">
             <div class="iter-step">
               <span class="iter-ver">v1–v3</span>
-              <div><strong>AI 初版问题：</strong>直接生成了厚重封闭白框包裹词条、把一般词条也强行留空对齐，导致画面割裂且信息冗长。</div>
+              <div><strong>初版问题排查：</strong>早期方案使用封闭线框包裹词条，且将一般词条强行留空对齐，导致画面割裂且信息冗长。</div>
             </div>
             <div class="iter-step">
               <span class="iter-ver">v4–v6</span>
-              <div><strong>人工判断修正：</strong>去掉所有封闭线框，改用贴合《鸣潮》暗色科幻 UI 的<strong>无边框开放式光条</strong>；保留清晰左右中缝，取消分类标题背景块，仅用字体色区分层级。</div>
+              <div><strong>视觉层级收敛：</strong>去掉所有封闭线框，改用贴合《鸣潮》暗色科幻 UI 的<strong>无边框开放式光条</strong>；保留清晰左右中缝，取消分类标题背景块，仅用字体色区分层级。</div>
             </div>
             <div class="iter-step">
               <span class="iter-ver">v7–v9</span>
-              <div><strong>细节还原定稿：</strong>将面板净变化从顶栏下置到底部操作区上方释放主视野；统一顶部与底部预警为一致的开放式光条语言，基于 1080p 真实同 COST 3 样本校准数据。</div>
+              <div><strong>动线校准定稿：</strong>将面板净变化从顶栏下置到底部操作区上方释放主视野；统一顶部与底部预警为一致的开放式光条语言，基于 1080p 真实同 COST 3 样本校准数据。</div>
             </div>
             <div class="iter-step">
               <span class="iter-ver">Web 落地</span>
-              <div><strong>美术还原与代码验证：</strong>结合 Antigravity 将静态规范落地为高保真可交互网页，剔除传统 Web 卡片圆角，对齐库洛黑曜石低饱和鎏金视觉体系，补全动态规则引擎与原版对照模式。</div>
+              <div><strong>客户端美术还原：</strong>将静态规范落地为高保真可交互网页，剔除传统 Web 卡片圆角，对齐黑曜石低饱和鎏金视觉体系，补全动态规则引擎与原版对照模式。</div>
             </div>
           </div>
         </section>
@@ -350,7 +348,7 @@
         </section>
 
         <div class="drawer-note">
-          声明：本原型为个人基于《鸣潮》公开实机界面完成的体验分析与交互重构作品，非游戏官方上线功能；素材仅用于个人求职作品集非商业展示。
+          声明：本原型为个人基于《鸣潮》公开实机界面完成的体验分析与交互重构作品，非游戏官方上线功能；素材仅用于个人作品非商业展示。
         </div>
       </div>
     </aside>
