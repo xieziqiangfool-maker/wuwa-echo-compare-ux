@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《鸣潮》声骸对比决策重构 · 可交互高保真原型 v9 | 谢自强 UX Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ultra-slim Obsidian Portfolio Bar (can be collapsed into pure full-bleed game mode) -->
+  <header class="portfolio-bar" id="portfolioBar">
+    <div class="pb-left">
+      <span class="pb-tacet" aria-hidden="true">✦</span>
+      <span class="pb-badge">UX PROTOTYPE · v9</span>
+      <span class="pb-title">《鸣潮》声骸对比决策重构</span>
+      <span class="pb-sep">|</span>
+      <span class="pb-author">谢自强 · 信息与交互设计</span>
+    </div>
+
+    <div class="pb-center">
+      <div class="mode-switch" role="tablist" aria-label="对比版本切换">
+        <button class="mode-btn active" data-mode="v9" id="btnModeV9">
+          <span class="dot"></span>改版方案 v9
+        </button>
+        <button class="mode-btn" data-mode="original" id="btnModeOriginal">
+          原版实机痛点
+        </button>
+      </div>
+    </div>
+
+    <div class="pb-right">
+      <div class="scenario-dropdown" id="scenarioDropdown">
+        <button class="pb-action-btn" id="btnScenarios">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          验测场景 ▾
+        </button>
+        <div class="scenario-menu" id="scenarioMenu">
+          <div class="scenario-menu-head">一键体验核心设计规则（适合面试官快速验收）</div>
+          <button class="scenario-item" data-scenario="default">
+            <span class="sc-tag red">预警</span>
+            <div class="sc-info">
+              <strong>默认样本：5 件套破坏红预警</strong>
+              <span>双极·渊陨重锋 vs 冠顶苍隼（v9 终稿对照）</span>
+            </div>
+          </button>
+          <button class="scenario-item" data-scenario="safe_upgrade">
+            <span class="sc-tag green">同合鸣</span>
+            <div class="sc-info">
+              <strong>同合鸣融合态 · 安全升级</strong>
+              <span>合鸣单行融合 + 绿色净提升 + 合规校验通过</span>
+            </div>
+          </button>
+          <button class="scenario-item" data-scenario="cost_overflow">
+            <span class="sc-tag red">COST</span>
+            <div class="sc-info">
+              <strong>跨 COST 超限防呆拦截</strong>
+              <span>误选 COST 4 → 12/12 超限至 13/12 并阻断装配</span>
+            </div>
+          </button>
+          <button class="scenario-item" data-scenario="duplicate_name">
+            <span class="sc-tag amber">同名</span>
+            <div class="sc-info">
+              <strong>同名声骸冲突检测</strong>
+              <span>3 号位误装已穿戴的同名声骸，阻断套装失效</span>
+            </div>
+          </button>
+          <button class="scenario-item" data-scenario="pin_compare">
+            <span class="sc-tag blue">Pin</span>
+            <div class="sc-info">
+              <strong>解绑标杆 · 背包双声骸横评</strong>
+              <span>不占用已穿戴槽位，直接对比两枚未装配声骸</span>
+            </div>
+          </button>
+          <button class="scenario-item" data-scenario="main_slot_skill">
+            <span class="sc-tag amber">首位</span>
+            <div class="sc-info">
+              <strong>首位主槽位 · 主动技能变更提示</strong>
+              <span>1 号位切换异名声骸时高亮提示主动技变更</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <button class="pb-action-btn pb-primary" id="btnCaseStudy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        设计复盘 &amp; AI 全链路
+      </button>
+
+      <button class="pb-action-btn pb-icon-only" id="btnToggleImmersive" title="沉浸客户端视野（隐藏顶部栏）">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Restore Pill in Immersive Mode -->
+  <button class="immersive-restore" id="btnRestoreBar" hidden>
+    ✦ 显示原型控制台
+  </button>
+
+  <!-- Full-Bleed Authentic Wuthering Waves Client Viewport -->
+  <main class="stage-shell" id="stageShell">
+    <div class="game-viewport" id="gameViewport">
+      <div class="bg-layer"></div>
+      <div class="bg-vignette"></div>
+      <div class="bg-dust" aria-hidden="true"></div>
+
+      <!-- Subtle Wuthering Waves Tacet Resonance Watermark -->
+      <svg class="tacet-watermark" viewBox="0 0 520 260" fill="none" aria-hidden="true">
+        <line x1="0" y1="130" x2="520" y2="130" stroke="url(#wwGoldLine)" stroke-width="1"/>
+        <path d="M90 130 L150 130 L175 74 L198 186 L225 46 L252 214 L278 68 L302 178 L328 102 L348 130 L430 130" stroke="url(#wwGoldLine)" stroke-width="1.2" opacity="0.7"/>
+        <polygon points="225,22 232,34 225,46 218,34" fill="#e5ce94" opacity="0.35"/>
+        <polygon points="278,44 284,54 278,64 272,54" fill="#e5ce94" opacity="0.28"/>
+        <circle cx="252" cy="130" r="88" stroke="#e5ce94" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.22"/>
+        <circle cx="252" cy="130" r="118" stroke="#d8e0e8" stroke-width="0.5" opacity="0.12"/>
+        <defs>
+          <linearGradient id="wwGoldLine" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e5ce94" stop-opacity="0"/>
+            <stop offset="28%" stop-color="#e5ce94" stop-opacity="0.55"/>
+            <stop offset="72%" stop-color="#e5ce94" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#e5ce94" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Original Pain-Point Mode Callout -->
+      <div class="original-callout" id="originalCallout" hidden>
+        <span class="oc-dot"></span>
+        <span>当前为<strong>「原版实机痛点模式」</strong>：默认停在“全部”易跨 COST 混比、词条无权重分级且错行扫读、技能与合鸣长文案挤压半屏、缺失面板净变化与套装破坏预警。</span>
+        <button class="oc-switch" id="btnQuickToV9">切回改版方案 v9 →</button>
+      </div>
+
+      <!-- 3-Column Kuro Games Client Grid -->
+      <div class="game-grid">
+        <!-- Column 1: Full-Height Left Vertical Resonance Slot Rail -->
+        <aside class="slot-dock">
+          <div class="cost-header">
+            <div class="cost-label">COST</div>
+            <div class="cost-value" id="dockCostValue">12/12</div>
+            <div class="cost-divider">
+              <span></span><i></i><span></span>
+            </div>
+          </div>
+
+          <div class="slot-list" id="slotList"></div>
+
+          <div class="dock-footer">
+            <button class="dock-reset-btn" id="btnResetEquip" title="重置为初始爱弥斯 43311 配装">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Column 2: Backpack Filter + 3-Col Echo Inventory -->
+        <section class="backpack-panel">
+          <div class="cost-tabs" id="costTabs">
+            <button class="cost-tab" data-cost="all">全部</button>
+            <button class="cost-tab" data-cost="1"><small>COST</small><span>01</span></button>
+            <button class="cost-tab active" data-cost="3"><small>COST</small><span>03</span></button>
+            <button class="cost-tab" data-cost="4"><small>COST</small><span>04</span></button>
+          </div>
+
+          <div class="set-filter-wrap">
+            <select id="setFilterSelect" class="set-filter-select" aria-label="合鸣筛选">
+              <option value="all">合鸣筛选 / 全部</option>
+            </select>
+          </div>
+
+          <div class="backpack-grid" id="backpackGrid"></div>
+
+          <div class="backpack-toolbar">
+            <button class="tb-icon-btn" id="btnFilterOnlySameSet" title="仅看当前槽位同合鸣声骸">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </button>
+            <select id="sortSelect" class="tb-sort-select" aria-label="排序方式">
+              <option value="unequipped">未装备优先</option>
+              <option value="crit">有效双暴优先</option>
+              <option value="cost_desc">COST 从高到低</option>
+            </select>
+            <button class="tb-icon-btn" id="btnReverseSort" title="切换升降序">⇅</button>
+          </div>
+        </section>
+
+        <!-- Column 3: Right Comparison Stage -->
+        <section class="compare-panel" id="comparePanel">
+          <!-- Top Utility Row -->
+          <div class="compare-top-bar">
+            <div class="orig-top-extras" id="origTopExtras" hidden>
+              <span class="orig-pill">声骸推荐</span>
+              <span class="orig-toggle"><i class="toggle-knob"></i> 简述</span>
+            </div>
+
+            <div class="top-utility-icons">
+              <button class="hud-circle-btn" id="btnHudHelp" title="查看设计复盘与规范说明">i</button>
+              <button class="hud-circle-btn" id="btnSwapModeIcon" title="一键切换原版/改版对比">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              </button>
+              <button class="hud-circle-btn hud-close-star" id="btnResetDemo" title="恢复默认样本">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier Preset Capsule Row -->
+          <div class="preset-bar-row" id="presetBarRow">
+            <div class="preset-capsule-wrap">
+              <button class="preset-capsule" id="btnPresetToggle">
+                <span class="preset-dot">✦</span>
+                <span>词条分档：<strong id="currentPresetName">爱弥斯双暴方案</strong></span>
+                <span class="caret">▾</span>
+              </button>
+              <div class="preset-menu" id="presetMenu">
+                <div class="preset-menu-title">选择角色有效词条分档方案</div>
+                <button class="preset-option active" data-preset="amis_crit">
+                  <strong>爱弥斯双暴方案（默认）</strong>
+                  <span>核心：暴击、暴击伤害 ｜ 次级：攻击%、共鸣效率</span>
+                </button>
+                <button class="preset-option" data-preset="amis_er">
+                  <strong>共鸣效率循环方案</strong>
+                  <span>核心：共鸣效率、暴击 ｜ 次级：暴击伤害、攻击%</span>
+                </button>
+                <button class="preset-option" data-preset="amis_basic">
+                  <strong>普攻主C混伤方案</strong>
+                  <span>核心：暴击、暴击伤害 ｜ 次级：攻击%、普攻伤害加成</span>
+                </button>
+                <div class="preset-menu-sep"></div>
+                <button class="preset-option preset-custom-trigger" id="btnOpenCustomTier">
+                  <strong>⚙ 自定义词条权重 / 导入方案代码…</strong>
+                  <span>自由点击调整核心/次级/一般，支持攻略分享码一键导入</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Comparison Surface -->
+          <div class="compare-content" id="compareContent"></div>
+
+          <!-- Bottom Action Bar (Exact Kuro Alabaster Pills + Sub Icons) -->
+          <div class="compare-footer">
+            <div class="footer-left-icons">
+              <span class="uid-tag">特征码: 120510898 · UX REDESIGN V9</span>
+            </div>
+            <div class="footer-actions">
+              <button class="footer-mini-circle" id="btnFooterCompareTip" title="对比视图说明">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+              </button>
+              <button class="footer-mini-circle" id="btnFooterExpandAll" title="一键同步展开/折叠技能与合鸣详情">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
+              </button>
+              <button class="action-btn btn-secondary-light" id="btnEquipAction">替换</button>
+              <button class="action-btn btn-primary-light" id="btnUpgradeHint">培养</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal: Custom Tier Editor & Import Share Code -->
+  <div class="modal-backdrop" id="tierModalBackdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>自定义角色有效词条分档</h3>
+          <p>点击任意词条循环切换权重（核心暖金 → 次级浅黄 → 一般无色），或导入他人攻略分享码</p>
+        </div>
+        <button class="modal-close" id="btnCloseTierModal">✕</button>
+      </div>
+
+      <div class="share-code-box">
+        <input type="text" id="shareCodeInput" placeholder="输入或粘贴分享码，例如 WW-AMIS-CRIT-V9 / WW-AMIS-ER-V9" />
+        <button class="sc-btn" id="btnImportCode">导入代码</button>
+        <button class="sc-btn sc-btn-ghost" id="btnCopyCode">复制当前代码</button>
+      </div>
+
+      <div class="tier-editor-grid" id="tierEditorGrid"></div>
+
+      <div class="modal-footer">
+        <button class="mf-btn mf-ghost" id="btnResetTiers">恢复爱弥斯默认</button>
+        <button class="mf-btn mf-primary" id="btnApplyTiers">应用分档方案</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Drawer: Design Case Study & AI Full-Stack Breakdown -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+    <aside class="case-drawer" id="caseDrawer">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-kicker">AI FULL-STACK DESIGN CASE STUDY</span>
+          <h2>《鸣潮》声骸对比决策重构 · 全链路设计复盘</h2>
+        </div>
+        <button class="modal-close" id="btnCloseDrawer">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <section class="cs-block">
+          <h4>01｜解决了什么真实体验问题？</h4>
+          <p>在《鸣潮》高频声骸养成与配装场景中，原版对比界面存在四类造成<strong>工作记忆过载</strong>的痛点：</p>
+          <ul>
+            <li><strong>跨 COST 无效混比 &amp; 标杆锁死</strong>：筛选默认停留在“全部”，易误将 COST 3 与 COST 1 对比；左侧标杆锁死已穿戴声骸，背包内新强化的两枚声骸无法直接横评。</li>
+            <li><strong>有效词条平权高亮 &amp; 错行扫读</strong>：双暴、攻击、充能等 5+ 词条平权高亮，且左右相同词条分处不同行，视线需斜向交叉对比并心算差值。</li>
+            <li><strong>长文案噪音挤压阅读区</strong>：2—5 号位战斗不触发主动技，但技能与合鸣长文案占据近半屏空间。</li>
+            <li><strong>缺少全局规则防呆与净变化预览</strong>：替换是否超出 COST 上限（12/12）、破坏 5 件套或触发同名声骸冲突，操作前无法一眼预判。</li>
+          </ul>
+        </section>
+
+        <section class="cs-block">
+          <h4>02｜核心设计判断与 6 项重构方案</h4>
+          <ul>
+            <li><strong>同 COST 自动联动筛选</strong>：点击左侧任意槽位自动联动同 COST 背包，保留随时切回「全部」的自由（兼顾 43311 / 44111 切换）。</li>
+            <li><strong>左侧标杆解绑（Pin）</strong>：支持一键将任意背包声骸「设为标杆」，实现背包双声骸直接横评，并可一键恢复已装配标杆。</li>
+            <li><strong>三档词条分级 + 开放式光条 + 左右分栏同行对齐</strong>：拆分核心暖金 / 次级浅黄 / 一般无色三档，相同有效词条强制拉齐同行并内嵌红绿 Diff；一般词条仅列实有属性降噪。</li>
+            <li><strong>双边同步折叠技能 &amp; 同合异分合鸣条</strong>：默认同步折叠保持卡片高度对称，首位槽位替换异名时主动提示；合鸣同套装融合为单行、异套装顺中缝左右分列并高亮件数变动。</li>
+            <li><strong>净变化下置决策区 + 三类全局防呆红预警</strong>：按「浏览 → 对比 → 确认代价 → 执行」动线将有效面板净变化下置，实时检测 COST 超限、5 件套破坏与同名声骸冲突。</li>
+          </ul>
+        </section>
+
+        <section class="cs-block">
+          <h4>03｜AI 参与环节与我的关键人工修正（v1 → v9 → 可交互代码）</h4>
+          <p>本项目通过 <strong>AI 全链路协同（视觉方案迭代 + 前端交互代码落地）</strong> 完成，我负责问题定义、信息架构、设计规范验收与多轮纠偏：</p>
+          <div class="iter-timeline">
+            <div class="iter-step">
+              <span class="iter-ver">v1–v3</span>
+              <div><strong>AI 初版问题：</strong>直接生成了厚重封闭白框包裹词条、把一般词条也强行留空对齐，导致画面割裂且信息冗长。</div>
+            </div>
+            <div class="iter-step">
+              <span class="iter-ver">v4–v6</span>
+              <div><strong>人工判断修正：</strong>去掉所有封闭线框，改用贴合《鸣潮》暗色科幻 UI 的<strong>无边框开放式光条</strong>；保留清晰左右中缝，取消分类标题背景块，仅用字体色区分层级。</div>
+            </div>
+            <div class="iter-step">
+              <span class="iter-ver">v7–v9</span>
+              <div><strong>细节还原定稿：</strong>将面板净变化从顶栏下置到底部操作区上方释放主视野；统一顶部与底部预警为一致的开放式光条语言，基于 1080p 真实同 COST 3 样本校准数据。</div>
+            </div>
+            <div class="iter-step">
+              <span class="iter-ver">Web 落地</span>
+              <div><strong>美术还原与代码验证：</strong>结合 Antigravity 将静态规范落地为高保真可交互网页，剔除传统 Web 卡片圆角，对齐库洛黑曜石低饱和鎏金视觉体系，补全动态规则引擎与原版对照模式。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-block">
+          <h4>04｜Figma 工程化组件规范</h4>
+          <p>底层抽离语义层 Variables（<code>tier-core-glow</code> / <code>tier-sub-glow</code> / <code>diff-positive</code> / <code>alert-open-red</code>），<code>声骸对比卡</code>设为单卡/对比态 Variants，技能区由 Boolean 同步控制折叠，合鸣条设 <code>Merged / Split</code> 变体，可直接复用于全角色养成系统。</p>
+        </section>
+
+        <div class="drawer-note">
+          声明：本原型为个人基于《鸣潮》公开实机界面完成的体验分析与交互重构作品，非游戏官方上线功能；素材仅用于个人求职作品集非商业展示。
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
